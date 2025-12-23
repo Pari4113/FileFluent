@@ -1,5 +1,9 @@
 <template>
-  <HelloBackend />
+  <v-app>
+    <v-main>
+      <HelloBackend />
+    </v-main>
+  </v-app>
 </template>
 
 <script setup>
