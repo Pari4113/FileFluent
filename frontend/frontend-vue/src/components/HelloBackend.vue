@@ -38,19 +38,30 @@ import { ref, onMounted  } from "vue"
 const message = ref("")
 const selectedFile = ref(null)
 
+async function showMessage(){
+  if (!selectedFile.value) return;
 
-onMounted(async () => {
-  const res = await axios.get("http://localhost:8080/api/hello")
-  message.value = res.data
-})
+  const formData = new FormData();
+  formData.append("file", selectedFile.value);
 
+  try {
+    const res = await axios.post(
+      "http://localhost:8080/api/upload",
+      formData,
+      {
+        headers: {
+          "Content-Type": "multipart/form-data"
+        }
+      }
+    )
 
-
-function showMessage() {
-  console.log(selectedFile.value)
-  message.value = "File Uploaded!"
-
+    message.value = res.data // "File uploaded successfully"
+  } catch (error) {
+    console.error(error)
+    message.value = "Upload failed"
+  }
 }
+  
 </script>
 
 
@@ -74,12 +85,13 @@ h1 {
 }
 
 h3 {
-  font-weight: 500;
+  font-weight: 500; 
   margin-bottom: 20px;
   color: #240588ff;
 }
 
 .file-input {
+  
   margin-bottom: 20px;
 }
 
